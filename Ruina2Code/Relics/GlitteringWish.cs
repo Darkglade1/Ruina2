@@ -17,7 +17,7 @@ public class GlitteringWish() : Ruina2Relic
     public override RelicRarity Rarity =>
         RelicRarity.Event;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1), new GoldVar(300)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1), new GoldVar(250)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
     

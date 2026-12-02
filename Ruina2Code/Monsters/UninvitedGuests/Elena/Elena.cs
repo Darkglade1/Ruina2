@@ -257,7 +257,15 @@ public sealed class Elena : AbstractCardMonster
         }
         if (buffTarget != null)
         {
-            await PowerCmd.Apply<PlatingPower>(new ThrowingPlayerChoiceContext(), buffTarget, PlatingAmt, Creature,  null);
+            if (buffTarget.HasPower<PlatingPower>())
+            {
+                // Because subsequent applications don't automatically scale in MP
+                await PowerCmd.Apply<PlatingPower>(new ThrowingPlayerChoiceContext(), buffTarget, Creature.ScaleHpForMultiplayer(PlatingAmt, CombatState.Encounter, CombatState.Players.Count, CombatState.RunState.CurrentActIndex), Creature,  null);
+            }
+            else
+            {
+                await PowerCmd.Apply<PlatingPower>(new ThrowingPlayerChoiceContext(), buffTarget, PlatingAmt, Creature,  null);
+            }
             await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), buffTarget, StrengthAmount, Creature,  null);
         }
         await ResetIdle(1.0f);
