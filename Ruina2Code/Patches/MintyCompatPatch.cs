@@ -134,6 +134,16 @@ public static class MintyCompatPatch
             damageAdded += AddPowerDamage(creature.GetPower<Pleasure>(), breakdown);
             damageAdded += AddPowerDamage(creature.GetPower<Rupture>(), breakdown);
             damageAdded += AddPowerDamage(creature.GetPower<InevitableBullet>(), breakdown);
+            var gift = creature.GetPower<FalseGift3Power>();
+            if (gift != null)
+            {
+                if (gift.Amount == 1)
+                {
+                    damageAdded += gift.DynamicVars.Damage.IntValue;
+                    var name = gift.Title.GetFormattedText();
+                    breakdown[name] = breakdown.GetValueOrDefault(name) + gift.DynamicVars.Damage.IntValue;
+                }
+            }
         }
         return original - damageToRemove + damageAdded;
     }
