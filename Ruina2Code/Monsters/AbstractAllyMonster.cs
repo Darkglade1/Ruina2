@@ -146,7 +146,8 @@ public abstract class AbstractAllyMonster : AbstractMultiIntentMonster
         Decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target == Creature && dealer != null && dealer.IsPlayer)
         {

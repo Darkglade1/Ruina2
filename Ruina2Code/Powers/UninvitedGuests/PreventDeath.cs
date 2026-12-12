@@ -28,7 +28,8 @@ public class PreventDeath() : Ruina2Power
         Decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (target == Owner && dealer != null && dealer.Monster is Roland)
         {
